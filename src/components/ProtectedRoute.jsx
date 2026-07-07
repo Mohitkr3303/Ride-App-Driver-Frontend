@@ -5,8 +5,7 @@ import axios from "axios";
 function ProtectedRoute() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
 
-  useEffect(() => {
-    async function checkAuth() {
+  async function checkAuth() {
       try {
         const response = await axios.get(
           "https://ride-app-backend-uydz.onrender.com/api/v1/driver/refresh-token",
@@ -22,6 +21,9 @@ function ProtectedRoute() {
         setIsAuthenticated(false);
       }
     }
+
+  useEffect(() => {
+    checkAuth()
   }, []);
 
   if (isAuthenticated === null) {
