@@ -1,0 +1,36 @@
+import { Navigate, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+function ProtectedRoute() {
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const response = await axios.get(
+          "https://ride-app-backend-uydz.onrender.com/api/v1/driver/refresh-token",
+          {
+            withCredentials: true,
+          },
+        );
+
+        if (response.data.success) {
+          setIsAuthenticated(true);
+        }
+      } catch (error) {
+        setIsAuthenticated(false);
+      }
+    }
+
+    checkAuth();
+  }, []);
+
+  if (isAuthenticated === null) {
+    return <h1>Loading...</h1>;
+  }
+
+  return isAuthenticated ? <Outlet /> : <Navigate to="/login" />;
+}
+
+export default ProtectedRoute;
