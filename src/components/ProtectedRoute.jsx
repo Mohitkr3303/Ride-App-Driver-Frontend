@@ -22,8 +22,6 @@ function ProtectedRoute() {
         setIsAuthenticated(false);
       }
     }
-
-    checkAuth();
   }, []);
 
   if (isAuthenticated === null) {
