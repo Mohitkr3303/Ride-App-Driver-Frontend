@@ -29,7 +29,7 @@ function ProtectedRoute() {
                         "driver",
                         JSON.stringify(res.data.data)
                     );
-
+                    window.location.href = "/";
                     setAuthenticated(true);
                 } else {
                     setAuthenticated(false);
