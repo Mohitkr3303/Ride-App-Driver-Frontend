@@ -27,7 +27,7 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  if(sessionStorage.getItem("customer")){
+  if(sessionStorage.getItem('driver')){
     navigate("/")
   }
 
