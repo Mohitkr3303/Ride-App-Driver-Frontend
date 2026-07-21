@@ -3,33 +3,50 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 function ProtectedRoute() {
-  const [isAuthenticated, setIsAuthenticated] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [authenticated, setAuthenticated] = useState(false);
 
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const response = await axios.get(
-          "https://ride-app-backend-uydz.onrender.com/api/v1/driver/refresh-token",
-          {
-            withCredentials: true,
-          }
-        );
+    useEffect(() => {
+        const checkAuth = async () => {
+            const driver = sessionStorage.getItem("driver");
 
-        setIsAuthenticated(response.data.success === true);
-      } catch (error) {
-        console.error("Authentication failed:", error);
-        setIsAuthenticated(false);
-      }
-    };
+            if (driver) {
+                setAuthenticated(true);
+                setLoading(false);
+                return;
+            }
 
-    checkAuth();
-  }, []);
+            try {
+                const res = await axios.get(
+                    "https://ride-app-backend-uydz.onrender.com/api/v1/driver/refresh-token",
+                    {
+                        withCredentials: true,
+                    }
+                );
 
-  if (isAuthenticated === null) {
-    return <h1>Loading...</h1>;
-  }
+                if (res.data.success) {
+                    sessionStorage.setItem(
+                        "driver",
+                        JSON.stringify(res.data.data)
+                    );
 
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+                    setAuthenticated(true);
+                } else {
+                    setAuthenticated(false);
+                }
+            } catch {
+                setAuthenticated(false);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        checkAuth();
+    }, []);
+
+    if (loading) return <h1>Loading...</h1>;
+
+    return authenticated ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
 export default ProtectedRoute;
