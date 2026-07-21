@@ -28,10 +28,10 @@ const Login = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-  if (sessionStorage.getItem("driver")) {
-    window.location.href = "/";
-  }
-}, [navigate]);
+    if (sessionStorage.getItem("driver")) {
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
 
   const validateForm = () => {
     const newErrors = {};
@@ -100,7 +100,7 @@ const Login = () => {
         setMessage({ type: "success", text: "Login Successful! 🎉" });
 
         setTimeout(() => {
-          window.location.href = "/";
+          navigate("/", { replace: true });
         }, 1000);
       }
     } catch (error) {
