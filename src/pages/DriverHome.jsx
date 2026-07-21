@@ -64,7 +64,8 @@ const driverIcon = L.divIcon({
 });
 
 function DriverHome() {
-  const DriverID = JSON.parse(sessionStorage.getItem("driver"))._id;
+  const driver = JSON.parse(sessionStorage.getItem("driver") || "{}");
+  const DriverID = driver?._id;
   const [Msg, setMsg] = useState("");
   const [rideData, setRideData] = useState(null);
   const [liveLocation, setLiveLocation] = useState(null);
@@ -200,7 +201,6 @@ function DriverHome() {
     currentPos,
     navTarget,
   );
-
 
   const driverData = JSON.parse(sessionStorage.getItem("driver") || "{}");
 
@@ -394,6 +394,12 @@ function DriverHome() {
       console.log("Rider location:", data);
     });
 
+
+    // Listen for rider's location
+    socket.on("ride:cancelled", (data) => {
+      console.log("Rider Cancel RIde:", data);
+    });
+
     socket.on("ride:completed", () => {
       setRideStatus("Ride Completed");
       setShowRatingModal(true); // add this
@@ -503,7 +509,7 @@ function DriverHome() {
     }
   }
 
-  async function cancelRide() {
+  async function cancelRide() { 
     if (!currentRide) return;
     if (!window.confirm("Are you sure you want to cancel this ride?")) return;
 
@@ -608,16 +614,6 @@ function DriverHome() {
     } finally {
       setLoading(false);
     }
-  }
-
-  // Cancel ride
-  function cancelRide() {
-    if (!currentRide) return;
-    if (!window.confirm("Are you sure you want to cancel this ride?")) return;
-    socket.emit("driver:cancelRide", {
-      rideId: currentRide._id,
-      driverId: DriverID,
-    });
   }
 
   // Submit rating - Now uses the API controller

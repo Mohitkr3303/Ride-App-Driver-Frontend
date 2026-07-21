@@ -96,10 +96,9 @@ const Login = () => {
         setMessage({ type: "success", text: "Login Successful! 🎉" });
 
         setTimeout(() => {
-          window.location.href = "/";
+          navigate("/");
         }, 1000);
 
-        navigate("/");
 
       }
     } catch (error) {
