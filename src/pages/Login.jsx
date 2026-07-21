@@ -29,7 +29,7 @@ const Login = () => {
 
   useEffect(() => {
   if (sessionStorage.getItem("driver")) {
-    navigate("/", { replace: true });
+    window.location.href = "/";
   }
 }, [navigate]);
 
@@ -100,7 +100,7 @@ const Login = () => {
         setMessage({ type: "success", text: "Login Successful! 🎉" });
 
         setTimeout(() => {
-          navigate("/");
+          window.location.href = "/";
         }, 1000);
       }
     } catch (error) {
